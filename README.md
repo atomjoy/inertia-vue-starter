@@ -6,7 +6,9 @@ Configuring Laravel Inertia using Wayfinder (no shadcn, optional ts here).
 
 ```sh
 composer update
+npm install
 npm run build
+php artisan serve
 ```
 
 ## Admin Panel
