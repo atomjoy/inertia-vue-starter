@@ -27,6 +27,7 @@ const flashMessage = computed(() => page.props.flash.message);
     
     <h2 class="text-lg font-semibold my-4">Theme</h2>
     <ThemeSwitcher />
-
-    <a href="/dashboard" class="my-4">Dashboard Link</a>
+    
+    <h2 class="text-lg font-semibold my-4">Links</h2>
+    <a href="/dashboard" class="my-4 mr-4">Dashboard</a>
 </template>

@@ -1,6 +1,6 @@
 <script setup></script>
 <template>
-    <div class="min-h-screen bg-white dark:bg-black">
+    <div class="min-h-screen bg-white dark:bg-[#181818]">
         <header>
             <nav>
                 Menu goes here
