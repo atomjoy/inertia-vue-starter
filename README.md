@@ -1,6 +1,6 @@
 # Inertia in Laravel 13 (Vue 3)
 
-Configuring Laravel Inertia using Wayfinder (no shadcn, optional ts here).
+Configuring Laravel Inertia using Wayfinder (no shadcn, optional ts).
 
 ## Download and run
 
