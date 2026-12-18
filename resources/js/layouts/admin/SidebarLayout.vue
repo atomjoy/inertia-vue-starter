@@ -5,7 +5,7 @@ import { router, usePage } from '@inertiajs/vue3';
 import SidebarNav from '@/components/sidebar/SidebarNav.vue';
 import SidebarUser from '@/components/sidebar/SidebarUser.vue';
 import SidebarNotifications from '@/components/sidebar/SidebarNotifications.vue';
-import SidebarLogo from '../../components/sidebar/SidebarLogo.vue';
+import SidebarLogo from '@/components/sidebar/SidebarLogo.vue';
 
 const page = usePage();
 const isDesktopOpen = ref(page.props.sidebarOpen ?? true);
