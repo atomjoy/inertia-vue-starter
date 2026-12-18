@@ -1,16 +1,18 @@
 <script setup></script>
-<template>    
-    <header>
-        <nav>
-            Menu goes here
-        </nav>
-    </header>
+<template>
+    <div class="min-h-screen bg-white dark:bg-black">
+        <header>
+            <nav>
+                Menu goes here
+            </nav>
+        </header>
 
-    <main class="min-h-screen">
-        <slot />
-    </main>
+        <main class="min-h-screen">
+            <slot />
+        </main>
 
-    <footer>
-        Footer goes here
-    </footer>    
+        <footer>
+            Footer goes here
+        </footer>
+    </div>
 </template>
