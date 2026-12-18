@@ -9,9 +9,14 @@ composer update
 npm run build
 ```
 
+## Admin Panel
+
+<img src="screenshots/dark.png" width="100%">
+<img src="screenshots/light.png" width="100%">
+
 ---
 
-## How to without Starter Kit
+# How to without Starter Kit (tutorial)
 
 JS installation without shadcn you can optionally add TS (see below).
 
@@ -430,8 +435,3 @@ const flashMessage = computed(() => page.props.flash.message);
     <ThemeSwitcher />
 </template>
 ```
-
-## Panel
-
-<img src="screenshots/dark.png" width="100%">
-<img src="screenshots/light.png" width="100%">
