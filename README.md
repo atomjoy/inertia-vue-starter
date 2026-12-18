@@ -1,6 +1,6 @@
 # Inertia in Laravel 13 (Vue 3)
 
-Configuring Laravel Inertia using Wayfinder (no shadcn, optional ts).
+Configuring Laravel Inertia using Wayfinder (no shadcn, optional ts here).
 
 ## Download and run
 
@@ -18,7 +18,7 @@ npm run build
 
 # How to without Starter Kit (tutorial)
 
-JS installation without shadcn you can optionally add TS (see below).
+JS installation without shadcn you can optionally add TS (see below https://github.com/atomjoy/inertia-vue-starter#change-to-typescript-optional).
 
 ```sh
 composer create-project laravel/laravel nazwa-projektu
