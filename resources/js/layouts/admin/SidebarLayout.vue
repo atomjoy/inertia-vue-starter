@@ -1,9 +1,11 @@
 <script setup>
 import { ref, provide, onMounted, onUnmounted } from 'vue';
-import { Bell, CircleX, MessageCircle, PanelLeftClose, User2 } from '@lucide/vue';
+import { CircleX, PanelLeftClose } from '@lucide/vue';
 import { router, usePage } from '@inertiajs/vue3';
 import SidebarNav from '@/components/sidebar/SidebarNav.vue';
 import SidebarUser from '@/components/sidebar/SidebarUser.vue';
+import SidebarNotifications from '@/components/sidebar/SidebarNotifications.vue';
+import SidebarLogo from '../../components/sidebar/SidebarLogo.vue';
 
 const page = usePage();
 const isDesktopOpen = ref(page.props.sidebarOpen ?? true);
@@ -61,7 +63,7 @@ onUnmounted(() => {
             <div class="flex h-16 items-center justify-between px-4 border-b border-gray-100 dark:border-[#2b2b2b]">
                 <!-- <span :class="['font-bold truncate', !isDesktopOpen && 'lg:hidden']"> -->
                 <span :class="['font-bold truncate']">
-                    <img src="default/logo.webp" class="max-h-8">
+                    <SidebarLogo />
                 </span>
 
                 <button @click="isMobileOpen = false" class="lg:hidden p-1.5 rounded">
@@ -85,17 +87,12 @@ onUnmounted(() => {
                 </button>
                 
                 <span class="ml-2 font-medium">
-                    <slot name="title"></slot>
+                    <slot name="title">{{ $page.props?.seo?.title ?? '' }}</slot>
                 </span>
 
                 <div class="ml-auto flex items-center gap-2">
                     <slot name="notifications">
-                        <button class="p-2 rounded hover:bg-gray-100 dark:hover:bg-[#2b2b2b]" aria-label="Powiadomienia">
-                            <Bell class="h-5" :stroke-width="1.5" />
-                        </button>
-                        <button class="p-2 rounded hover:bg-gray-100 dark:hover:bg-[#2b2b2b]" aria-label="Profil">
-                            <MessageCircle class="h-5" :stroke-width="1.5" />
-                        </button>
+                        <SidebarNotifications />
                     </slot>
                 </div>
             </header>
