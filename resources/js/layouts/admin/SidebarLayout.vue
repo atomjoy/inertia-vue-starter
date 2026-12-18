@@ -6,7 +6,6 @@ import SidebarNav from '@/components/sidebar/SidebarNav.vue';
 import SidebarUser from '@/components/sidebar/SidebarUser.vue';
 
 const page = usePage();
-
 const isDesktopOpen = ref(page.props.sidebarOpen ?? true);
 const isMobileOpen = ref(false);
 let removeNavigateListener = null;
@@ -86,7 +85,7 @@ onUnmounted(() => {
                 </button>
                 
                 <span class="ml-2 font-medium">
-                    <slot name="title">Dashboard</slot>
+                    <slot name="title"></slot>
                 </span>
 
                 <div class="ml-auto flex items-center gap-2">
