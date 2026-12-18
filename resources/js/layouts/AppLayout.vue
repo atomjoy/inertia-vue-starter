@@ -3,5 +3,7 @@ import SidebarLayout from './admin/SidebarLayout.vue';
 </script>
 
 <template>
-    <SidebarLayout />
+    <SidebarLayout>
+        <slot />
+    </SidebarLayout>
 </template>

@@ -71,7 +71,7 @@ watch(isGroupActive, (active) => {
         <div
             v-show="isOpen"
             :class="[
-                'mt-1 pl-4 ml-3 border-l border-gray-200 dark:border-gray-800 space-y-1',
+                'mt-1 pl-4 ml-3 border-l border-sidebar-border space-y-1',
                 !isDesktopOpen && 'lg:hidden',
             ]"
         >
@@ -82,7 +82,7 @@ watch(isGroupActive, (active) => {
             v-if="!isDesktopOpen"
             class="hidden lg:block invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-full top-0 pl-2 z-50"
         >
-            <div class="w-48 p-2 rounded-lg bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 shadow-lg space-y-1">
+            <div class="w-48 p-2 rounded-lg bg-sidebar-background border border-sidebar-border shadow-lg space-y-1">
                 <div class="px-2 py-1 text-xs font-semibold text-gray-400 dark:text-gray-500 border-b border-gray-100 dark:border-gray-800 mb-1">
                     {{ title }}
                 </div>

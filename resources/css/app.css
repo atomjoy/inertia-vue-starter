@@ -1,42 +1,87 @@
 @import 'tailwindcss';
 
+@import 'scrollbar.css';
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: Poppins, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-primary: var(--primary);
+    --color-border: var(--border);
+    --color-sidebar-background: var(--sidebar);
+    --color-sidebar-foregriund: var(--sidebar-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+
+    /* Rozmiary czcionek */
+    --text-sidebar: var(--font-size-sidebar);
 }
 
-@layer utilities {
-  /* Cienki scrollbar */
-  .scrollbar-thin {
-    scrollbar-width: thin; /* Firefox */
-    scrollbar-color: rgb(209 213 219) transparent; /* thumb / track (gray-300) */
-  }
+:root {
+    /* Kolory dla trybu jasnego */
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --primary: #7ee100; 
+    --primary-foreground: oklch(0.985 0 0);
+    --border: #e7e7e7;
 
-  .dark .scrollbar-thin {
-    scrollbar-color: rgb(55 65 81) transparent; /* dark mode (gray-700) */
-  }
+    /* Kolory paska bocznego (sidebar) */
+    --sidebar: #fff;
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-border: #e7e7e7;
+    --font-size-sidebar: 0.875rem;
 
-  /* Chrome, Edge, Safari */
-  .scrollbar-thin::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
-  }
+    /* Kolory */
+    --warning: #f59e0b;
+    --warning-light: #fbbf24;
+}
 
-  .scrollbar-thin::-webkit-scrollbar-track {
-    background: transparent;
-  }
+.dark {
+    --background: #131313; /* Główne tło aplikacji */
+    --foreground: #fff; /* Główny kolor tekstu */
+    --card: #151515; /* Tło kart i paneli */
+    --card-foreground: #fff; /* Tekst wewnątrz kart */
+    --primary: #7ee100; /* Główny kolor akcentu / przycisków */
+    --primary-foreground: oklch(0.985 0 0);  /* Tekst na głównych przyciskach */
+    --secondary: oklch(0.269 0 0); /* Drugorzędne tła i przyciski */
+    --muted: #171717; /* Stonowane tła */
+    --muted-foreground: oklch(0.708 0 0); /* Mniej istotny tekst / opisy */
+    --border: #333; /* Kolor obramowań */
+    --input: #333; /* Obramowania pól formularzy */
+    --ring: oklch(0.556 0 0); /* Obramowanie focusa */
+    
+    /* Kolory paska bocznego (sidebar) */
+    --sidebar: #1d1d1d;
+    --sidebar-foreground: #2b2b2b;
+    --sidebar-border: #333;
+    --font-size-sidebar: 0.875rem;
+}
 
-  .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgb(209 213 219);
-    border-radius: 9999px;
-  }
+@theme inline {
+    --color-warning: var(--warning);
+}
 
-  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
-    background-color: rgb(55 65 81);
+@layer base {
+  body {
+    @apply font-sans bg-background text-foreground antialiased;
   }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-md font-medium hover:opacity-90 transition;
+  }
+}
+
+.alert {
+  background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+  border: 1px solid var(--primary);
+  @apply p-6 rounded-lg shadow-sm;
 }

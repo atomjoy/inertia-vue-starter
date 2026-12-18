@@ -25,7 +25,7 @@ const initials = computed(() => {
 </script>
 
 <template>
-    <div class="shrink-0 border-t border-gray-100 dark:border-[#2b2b2b] p-3">
+    <div class="shrink-0 border-t border-sidebar-border p-3">
         <div class="group relative flex items-center justify-between gap-2">
             <Link
                 href="/profile"

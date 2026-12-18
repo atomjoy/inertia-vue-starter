@@ -1,0 +1,29 @@
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin; /* Firefox */
+    scrollbar-color: rgb(209 213 219) transparent; /* thumb / track (gray-300) */
+  }
+
+  .dark .scrollbar-thin {
+    scrollbar-color: rgb(55 65 81) transparent; /* dark mode (gray-700) */
+  }
+
+  /* Chrome, Edge, Safari */
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(209 213 219);
+    border-radius: 9999px;
+  }
+
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(55 65 81);
+  }
+}

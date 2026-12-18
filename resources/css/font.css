@@ -1,0 +1,75 @@
+@theme inline {
+    /* Rejestracja klas Tailwinda (np. text-body, text-h1, font-semibold) */
+    --text-xs: var(--font-size-xs);
+    --text-xs--line-height: var(--line-height-xs);
+
+    --text-sm: var(--font-size-sm);
+    --text-sm--line-height: var(--line-height-sm);
+
+    --text-base: var(--font-size-base);
+    --text-base--line-height: var(--line-height-base);
+
+    --text-lg: var(--font-size-lg);
+    --text-lg--line-height: var(--line-height-lg);
+
+    --text-h4: var(--font-size-h4);
+    --text-h4--line-height: var(--line-height-h4);
+
+    --text-h3: var(--font-size-h3);
+    --text-h3--line-height: var(--line-height-h3);
+
+    --text-h2: var(--font-size-h2);
+    --text-h2--line-height: var(--line-height-h2);
+
+    --text-h1: var(--font-size-h1);
+    --text-h1--line-height: var(--line-height-h1);
+}
+
+:root {
+    /* Rozmiary czcionek (baza 1rem = 16px) */
+    --font-size-xs: 0.75rem;      /* 12px - małe etykiety, badge, przypisy */
+    --font-size-sm: 0.875rem;     /* 14px - tabele, formularze, opisy w UI */
+    --font-size-base: 1rem;       /* 16px - główny tekst (body) */
+    --font-size-lg: 1.125rem;     /* 18px - lead, wyróżnione akapity */
+    --font-size-h4: 1.25rem;      /* 20px - tytuły kart i mniejszych sekcji */
+    --font-size-h3: 1.5rem;       /* 24px - nagłówki sekcji */
+    --font-size-h2: 1.875rem;     /* 30px - tytuły podstron */
+    --font-size-h1: 2.25rem;      /* 36px - główne nagłówki */
+
+    /* Wysokości linii (line-height) */
+    --line-height-xs: 1rem;       /* 16px */
+    --line-height-sm: 1.25rem;    /* 20px */
+    --line-height-base: 1.5rem;   /* 24px */
+    --line-height-lg: 1.75rem;    /* 28px */
+    --line-height-h4: 1.75rem;    /* 28px */
+    --line-height-h3: 2rem;       /* 32px */
+    --line-height-h2: 2.25rem;    /* 36px */
+    --line-height-h1: 2.5rem;     /* 40px */
+
+    /* Grubości czcionek (font-weight) */
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+}
+
+/* Działa od razu w <style scoped> bez konfiguracji! */
+.tytul-sekcji {
+    font-size: var(--font-size-h3);
+    line-height: var(--line-height-h3);
+    font-weight: var(--font-weight-semibold);
+    color: var(--foreground);
+}
+
+.tekst-tabeli {
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-sm);
+    color: var(--muted-foreground);
+}
+
+.opis {
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
+    font-weight: var(--font-weight-medium);
+    color: var(--muted-foreground);
+}

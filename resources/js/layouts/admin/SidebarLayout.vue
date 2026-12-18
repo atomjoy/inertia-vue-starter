@@ -43,8 +43,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="min-h-screen flex bg-white dark:bg-black">
-        
+    <div class="min-h-screen flex">
         <div
             v-if="isMobileOpen"
             @click="isMobileOpen = false"
@@ -53,14 +52,14 @@ onUnmounted(() => {
 
         <aside
             :class="[
-                'left-sidebar fixed inset-y-0 left-0 z-50 flex flex-col border-r border-gray-100 dark:border-[#2b2b2b] bg-white dark:bg-[#1d1d1d]  transition-all duration-200',
+                'left-sidebar fixed inset-y-0 left-0 z-50 flex flex-col text-sidebar border-r border-sidebar-border bg-sidebar-background text-sidebar-foreground transition-all duration-200',
                 'w-64',
                 isMobileOpen ? 'translate-x-0' : '-translate-x-full',
                 'lg:sticky lg:top-0 lg:h-screen lg:translate-x-0',
                 isDesktopOpen ? 'lg:w-64' : 'lg:w-16',
             ]"
         >
-            <div class="flex h-16 items-center justify-between px-4 border-b border-gray-100 dark:border-[#2b2b2b]">
+            <div class="flex h-16 items-center justify-between px-4 border-b border-sidebar-border">
                 <!-- <span :class="['font-bold truncate', !isDesktopOpen && 'lg:hidden']"> -->
                 <span :class="['font-bold truncate']">
                     <SidebarLogo />
@@ -77,7 +76,7 @@ onUnmounted(() => {
         </aside>
 
         <div class="panel-content flex-1 flex flex-col min-w-0">
-            <header class="h-16 flex items-center px-4 border-b bg-white dark:bg-[#1d1d1d] border-gray-100 dark:border-[#2b2b2b]">
+            <header class="h-16 flex items-center px-4 border-b border-sidebar-border bg-sidebar-background text-sidebar-foreground">
                 <button 
                     @click="toggleSidebar" 
                     class="p-2 rounded"
@@ -97,7 +96,7 @@ onUnmounted(() => {
                 </div>
             </header>
 
-            <main class="flex-1 p-6 bg-gray-50 dark:bg-[#181818]">
+            <main class="flex-1 p-6">
                 <slot />
             </main>
         </div>
