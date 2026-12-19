@@ -22,7 +22,7 @@ class AdminSeeder extends Seeder
             ['email' => 'admin@example.com'],
             [
                 'name' => 'SuperAdmin',
-                'password' => 'password',
+                'password' => 'password123',
             ]
         );
 
