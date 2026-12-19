@@ -15,6 +15,8 @@ php artisan serve
 
 <img src="screenshots/dark.png" width="100%">
 <img src="screenshots/light.png" width="100%">
+<img src="screenshots/register.png" width="100%">
+<img src="screenshots/register-dark.png" width="100%">
 
 ---
 
@@ -34,10 +36,10 @@ npm install -D @inertiajs/vite
 ### resources/js/app.js
 
 ```js
-import '../css/app.css';
-import { createInertiaApp } from '@inertiajs/vue3';
+import '../css/app.css'
+import { createInertiaApp } from '@inertiajs/vue3'
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel'
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -47,15 +49,15 @@ createInertiaApp({
         app.directive('focus', {
             mounted: (el, shouldFocus) => {
                 if (shouldFocus.value !== false) {
-                    el.focus();
+                    el.focus()
                 }
             },
-        });
+        })
     },
     progress: {
         color: '#ff2255',
     },
-});
+})
 ```
 
 ### bootstrap/app.php
@@ -82,7 +84,7 @@ public function share(Request $request): array
             // 'user' => $request->user() ? new InertiaUserResource($request->user()) : null,
         ],
         'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-        'flash' => [            
+        'flash' => [
             'message' => fn () => $request->session()->get('message'),
             'warning' => fn() => $request->session()->get('warning'),
             'error'   => fn() => $request->session()->get('error'),
@@ -141,12 +143,12 @@ public function handle(Request $request, Closure $next): Response
 ### vite.config.js
 
 ```js
-import { defineConfig } from 'vite';
-import { bunny } from 'laravel-vite-plugin/fonts';
-import laravel from 'laravel-vite-plugin';
-import tailwindcss from '@tailwindcss/vite';
-import vue from '@vitejs/plugin-vue';
-import inertia from '@inertiajs/vite';
+import { defineConfig } from 'vite'
+import { bunny } from 'laravel-vite-plugin/fonts'
+import laravel from 'laravel-vite-plugin'
+import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import inertia from '@inertiajs/vite'
 
 export default defineConfig({
     plugins: [
@@ -180,7 +182,7 @@ export default defineConfig({
             ignored: ['**/storage/framework/views/**'],
         },
     },
-});
+})
 ```
 
 ### routes/web.php
@@ -212,18 +214,18 @@ Route::get('/dashboard', function () {
 
 ```vue
 <script setup>
-import { usePage } from '@inertiajs/vue3';
-import { computed } from 'vue';
+import { usePage } from '@inertiajs/vue3'
+import { computed } from 'vue'
 
 const props = defineProps({
     title: String,
     usersCount: Number,
-});
+})
 
-const page = usePage();
+const page = usePage()
 
-const user = computed(() => page.props.auth?.user);
-const flashMessage = computed(() => page.props.flash?.message);
+const user = computed(() => page.props.auth?.user)
+const flashMessage = computed(() => page.props.flash?.message)
 </script>
 
 <template>
@@ -270,20 +272,20 @@ wayfinder(),
 
 ```vue
 <script setup lang="ts">
-import { Link, useForm } from '@inertiajs/vue3';
+import { Link, useForm } from '@inertiajs/vue3'
 // Import akcji kontrolera (np. PostController)
-import { show, store } from '@/actions/App/Http/Controllers/PostController';
+import { show, store } from '@/actions/App/Http/Controllers/PostController'
 // Lub import nazwanej trasy (np. Route::get('/dashboard')->name('dashboard'))
-import { dashboard } from '@/routes';
+import { dashboard } from '@/routes'
 
 const form = useForm({
     title: '',
-});
+})
 
 const submit = () => {
     // Wayfinder automatycznie ustawia metodę POST oraz poprawny adres URL!
-    form.submit(store());
-};
+    form.submit(store())
+}
 </script>
 
 <template>
@@ -312,11 +314,11 @@ npm install -D typescript vue-tsc
 ### resources/js/app.ts
 
 ```ts
-import '../css/app.css';
-import { createInertiaApp } from '@inertiajs/vue3';
-import type { App, DirectiveBinding } from 'vue';
+import '../css/app.css'
+import { createInertiaApp } from '@inertiajs/vue3'
+import type { App, DirectiveBinding } from 'vue'
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = import.meta.env.VITE_APP_NAME || 'Laravel'
 
 createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -324,43 +326,43 @@ createInertiaApp({
         app.directive('focus', {
             mounted: (el: HTMLElement, binding: DirectiveBinding<boolean | undefined>) => {
                 if (binding.value !== false) {
-                    el.focus();
+                    el.focus()
                 }
             },
-        });
+        })
     },
     progress: {
         color: '#7ee100',
     },
-});
+})
 ```
 
 ### resources/js/types/inertia.d.ts
 
 ```ts
-import '@inertiajs/core';
+import '@inertiajs/core'
 
 export interface User {
-    id: number;
-    name: string;
-    email: string;
-    avatar?: string;
-    bio?: string;
-    website?: string;
-    email_verified_at: string | null;
-    created_at: string | null;
-    [key: string]: unknown;
+    id: number
+    name: string
+    email: string
+    avatar?: string
+    bio?: string
+    website?: string
+    email_verified_at: string | null
+    created_at: string | null
+    [key: string]: unknown
 }
 
 declare module '@inertiajs/core' {
     export interface PageProps {
         auth: {
-            user: User | null;
-        };
+            user: User | null
+        }
         flash: {
-            message?: string | null;
-            error?: string | null;
-        };
+            message?: string | null
+            error?: string | null
+        }
     }
 }
 ```
@@ -385,11 +387,7 @@ declare module '@inertiajs/core' {
             "@/*": ["resources/js/*"]
         }
     },
-    "include": [
-        "resources/js/**/*.ts",
-        "resources/js/**/*.d.ts",
-        "resources/js/**/*.vue"
-    ]
+    "include": ["resources/js/**/*.ts", "resources/js/**/*.d.ts", "resources/js/**/*.vue"]
 }
 ```
 
@@ -407,18 +405,18 @@ declare module '@inertiajs/core' {
 
 ```vue
 <script setup>
-import { computed } from 'vue';
-import { usePage } from '@inertiajs/vue3';
-import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue';
+import { computed } from 'vue'
+import { usePage } from '@inertiajs/vue3'
+import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
 
-const page = usePage();
-const user = computed(() => page.props.auth.user);
-const flashMessage = computed(() => page.props.flash.message);
+const page = usePage()
+const user = computed(() => page.props.auth.user)
+const flashMessage = computed(() => page.props.flash.message)
 </script>
 
 <template>
     <h1 class="text-2xl font-semibold my-4">Vue Inertia Works ...</h1>
-    
+
     <span v-if="user">Zalogowano jako: {{ user.name }}</span>
 
     <div v-if="flashMessage" class="alert">
@@ -426,13 +424,11 @@ const flashMessage = computed(() => page.props.flash.message);
     </div>
 
     <h2 class="text-lg font-semibold my-4">Inertia Props</h2>
-    <p>{{ $page.props }}</p>    
-    
+    <p>{{ $page.props }}</p>
+
     <h2 class="text-lg font-semibold my-4">Card title</h2>
-    <p class="mt-2">
-        Opis, który w trybie ciemnym zmienia odcień na jaśniejszy szary.
-    </p>
-    
+    <p class="mt-2">Opis, który w trybie ciemnym zmienia odcień na jaśniejszy szary.</p>
+
     <h2 class="text-lg font-semibold my-4">Theme</h2>
     <ThemeSwitcher />
 </template>
