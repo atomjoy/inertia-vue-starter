@@ -41,10 +41,12 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
                 // 'user' => $request->user() ? new InertiaUserResource($request->user()) : null,
+                'roles' => fn() => $request->user()?->getRoleNames() ?? [],
+                'permissions' => fn() => $request->user()?->getDirectPermissions()->pluck('name') ?? [],
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'flash' => [
-                'message' => fn () => $request->session()->get('message'),
+                'message' => fn() => $request->session()->get('message'),
                 'warning' => fn() => $request->session()->get('warning'),
                 'error'   => fn() => $request->session()->get('error'),
                 'success' => fn() => $request->session()->get('success'),

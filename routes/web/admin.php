@@ -4,7 +4,7 @@ use App\Http\Controllers\Settings\ProfileController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
-// Authenticate here
+// Client
 Route::middleware(['auth'])->group(function () {
 	Route::get('/dashboard', fn() => Inertia::render('Dashboard'));
 
@@ -12,4 +12,9 @@ Route::middleware(['auth'])->group(function () {
 	Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 	Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 	Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+});
+
+// Admin
+Route::middleware(['auth', 'role:admin|superadmin'])->group(function () {
+	// Tylko dla roli admin
 });
