@@ -1,6 +1,7 @@
 # Inertia in Laravel 13 (Vue 3)
 
-Configuring Laravel Inertia using Wayfinder (no shadcn, optional ts, panel sidebar dark mode, auth, profile, roles).
+Configuring Laravel Inertia using Wayfinder (no shadcn, optional ts, panel sidebar dark mode,
+auth, profile, roles, 2fa email code).
 
 ## Download and run
 
