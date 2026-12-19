@@ -2,9 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Enums\Permissions\SystemPermission;
 use App\Models\User;
+use App\Enums\Roles\UserRole;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Hash;
 use Spatie\Permission\PermissionRegistrar;
 
 class AdminSeeder extends Seeder
@@ -13,19 +15,20 @@ class AdminSeeder extends Seeder
     {
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        $superAdmin = Role::firstOrCreate(['name' => 'superadmin']);
-        Role::firstOrCreate(['name' => 'admin']);
-        Role::firstOrCreate(['name' => 'author']);
+        $email = env('ADMIN_EMAIL', 'admin@example.com');
 
-        // Konto startowe z rolą superadmin
-        $user = User::firstOrCreate(
-            ['email' => 'admin@example.com'],
+        $admin = User::firstOrCreate(
+            ['email' => $email],
             [
-                'name' => 'SuperAdmin',
-                'password' => 'password123',
+                'owner_email' => $email,
+                'name' => env('ADMIN_NAME', 'Administrator'),
+                'password' => Hash::make(env('ADMIN_PASSWORD', 'password123')),
+                'email_verified_at' => now(),
             ]
         );
 
-        $user->assignRole($superAdmin);
+        $admin->assignRole(UserRole::SUPERADMIN);
+
+        $admin->givePermissionTo(SystemPermission::LIMIT_BYPASS);
     }
 }

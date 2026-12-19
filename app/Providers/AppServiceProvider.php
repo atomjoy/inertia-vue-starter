@@ -11,6 +11,9 @@ use Illuminate\Support\Facades\Gate;
 use Spatie\Permission\Middleware\PermissionMiddleware;
 use Spatie\Permission\Middleware\RoleMiddleware;
 use Spatie\Permission\Middleware\RoleOrPermissionMiddleware;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -30,6 +33,7 @@ class AppServiceProvider extends ServiceProvider
         $this->spatieRoles($router);
         $this->defaultPassword();
         $this->resetPasswordEmailBlade();
+        $this->rateLimiters();
     }
 
     public function spatieRoles(Router $router)
@@ -40,6 +44,13 @@ class AppServiceProvider extends ServiceProvider
 
         Gate::before(function ($user, $ability) {
             return $user->hasRole('superadmin') ? true : null;
+        });
+    }
+
+    public function rateLimiters()
+    {
+        RateLimiter::for('profile-actions', function (Request $request) {
+            return Limit::perMinute(5)->by($request->user()?->id ?: $request->ip());
         });
     }
 

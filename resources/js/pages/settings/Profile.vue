@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import { useForm, usePage } from '@inertiajs/vue3'
 import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
 
@@ -8,12 +8,14 @@ const props = defineProps({
 	status: String,
 })
 
-const user = usePage().props.auth.user
+const page = usePage()
+const user = computed(() => page.props.auth.user)
 const confirmingDeletion = ref(false)
 
 const profileForm = useForm({
-	name: user.name,
-	email: user.email,
+	name: user.value?.name ?? '',
+	email: user.value?.email ?? '',
+	current_password: '',
 })
 
 const passwordForm = useForm({
@@ -26,9 +28,24 @@ const deleteForm = useForm({
 	password: '',
 })
 
+const emailChanged = computed(() => {
+	return (
+		(profileForm.email ?? '').trim().toLowerCase() !==
+		(user.value?.email ?? '').trim().toLowerCase()
+	)
+})
+
 const updateProfile = () => {
 	profileForm.patch('/profile', {
 		preserveScroll: true,
+		onSuccess: () => {
+			profileForm.reset('current_password')
+		},
+		onError: () => {
+			if (profileForm.errors.current_password) {
+				profileForm.reset('current_password')
+			}
+		},
 	})
 }
 
@@ -106,6 +123,24 @@ const cancelDeletion = () => {
 					/>
 					<p v-if="profileForm.errors.email" class="error-text">
 						{{ profileForm.errors.email }}
+					</p>
+				</div>
+
+				<div v-if="emailChanged || profileForm.errors.current_password">
+					<label for="profile_current_password" class="label">
+						Current password (required to change email)
+					</label>
+					<input
+						id="profile_current_password"
+						v-model="profileForm.current_password"
+						type="password"
+						autocomplete="current-password"
+						class="input"
+						:class="{ 'input-error': profileForm.errors.current_password }"
+						required
+					/>
+					<p v-if="profileForm.errors.current_password" class="error-text">
+						{{ profileForm.errors.current_password }}
 					</p>
 				</div>
 
