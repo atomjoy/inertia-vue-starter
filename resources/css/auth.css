@@ -1,0 +1,60 @@
+/* Form custom style */
+
+@layer components {
+	input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']),
+	select,
+	input[type='file'],
+	textarea {
+		@apply w-full rounded-lg px-3 py-3.5 border border-gray-200 text-sm focus:border-accent focus:ring-3 focus:ring-accent/10 focus:outline-none;
+	}
+
+	/* Input ring shadow */
+	.input-ring:focus {
+		box-shadow: 0 0 0 3px var(--ring-focus) !important;
+		border-color: var(--ring) !important;
+	}
+
+	/* Kontener formularza */
+	.auth-wrapper {
+		@apply flex min-h-screen items-center justify-center bg-gray-100 px-4 dark:bg-gray-950;
+	}
+
+	.auth-card {
+		@apply w-full max-w-md space-y-6 rounded-xl border border-gray-200 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900;
+	}
+
+	.auth-title {
+		@apply text-center text-2xl font-semibold tracking-tight text-gray-900 dark:text-white;
+	}
+
+	/* Pola i etykiety */
+	.label {
+		@apply mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-300;
+	}
+
+	.input-error {
+		@apply border-red-500 focus:border-red-500 focus:ring-red-500/20 dark:border-red-500;
+	}
+
+	.checkbox {
+		@apply size-4 rounded border-gray-300 text-accent focus:ring-accent dark:border-gray-700 dark:bg-gray-800;
+	}
+
+	.error-text {
+		@apply mt-1.5 text-xs font-medium text-red-600 dark:text-red-400;
+	}
+
+	/* Przyciski */
+	.btn {
+		@apply inline-flex items-center justify-center rounded-lg px-4 py-3 text-sm font-medium transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:focus:ring-offset-gray-900;
+		@apply hover:opacity-90;
+	}
+
+	.btn-primary {
+		@apply bg-accent text-white hover:bg-accent-dark focus:ring-accent-focus;
+	}
+
+	.btn-secondary {
+		@apply border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 focus:ring-blue-500 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700;
+	}
+}

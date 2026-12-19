@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 
+@import 'auth.css';
 @import 'scrollbar.css';
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -8,80 +9,102 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
-    --font-sans: Poppins, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-sans:
+		Poppins, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji',
+		'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-card: var(--card);
-    --color-primary: var(--primary);
-    --color-border: var(--border);
-    --color-sidebar-background: var(--sidebar);
-    --color-sidebar-foregriund: var(--sidebar-foreground);
-    --color-sidebar-border: var(--sidebar-border);
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-card: var(--card);
+	--color-primary: var(--primary);
+	--color-border: var(--border);
+	--color-sidebar-background: var(--sidebar);
+	--color-sidebar-foregriund: var(--sidebar-foreground);
+	--color-sidebar-border: var(--sidebar-border);
 
-    /* Rozmiary czcionek */
-    --text-sidebar: var(--font-size-sidebar);
+	/* Rozmiary czcionek */
+	--text-sidebar: var(--font-size-sidebar);
 }
 
 :root {
-    /* Kolory dla trybu jasnego */
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --primary: #7ee100; 
-    --primary-foreground: oklch(0.985 0 0);
-    --border: #e7e7e7;
+	/* Kolory dla trybu jasnego */
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--primary: #7ee100;
+	--primary-foreground: oklch(0.985 0 0);
+	--border: #e7e7e7;
 
-    /* Kolory paska bocznego (sidebar) */
-    --sidebar: #fff;
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-border: #e7e7e7;
-    --font-size-sidebar: 0.875rem;
+	/* Kolory paska bocznego (sidebar) */
+	--sidebar: #fff;
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-border: #e7e7e7;
+	--font-size-sidebar: 0.875rem;
 
-    /* Kolory */
-    --warning: #f59e0b;
-    --warning-light: #fbbf24;
+	/* Kolory */
+	--warning: #f59e0b;
+	--warning-light: #fbbf24;
 }
 
 .dark {
-    --background: #131313; /* Główne tło aplikacji */
-    --foreground: #fff; /* Główny kolor tekstu */
-    --card: #151515; /* Tło kart i paneli */
-    --card-foreground: #fff; /* Tekst wewnątrz kart */
-    --primary: #7ee100; /* Główny kolor akcentu / przycisków */
-    --primary-foreground: oklch(0.985 0 0);  /* Tekst na głównych przyciskach */
-    --secondary: oklch(0.269 0 0); /* Drugorzędne tła i przyciski */
-    --muted: #171717; /* Stonowane tła */
-    --muted-foreground: oklch(0.708 0 0); /* Mniej istotny tekst / opisy */
-    --border: #333; /* Kolor obramowań */
-    --input: #333; /* Obramowania pól formularzy */
-    --ring: oklch(0.556 0 0); /* Obramowanie focusa */
-    
-    /* Kolory paska bocznego (sidebar) */
-    --sidebar: #1d1d1d;
-    --sidebar-foreground: #2b2b2b;
-    --sidebar-border: #333;
-    --font-size-sidebar: 0.875rem;
+	--background: #131313; /* Główne tło aplikacji */
+	--foreground: #fff; /* Główny kolor tekstu */
+	--card: #151515; /* Tło kart i paneli */
+	--card-foreground: #fff; /* Tekst wewnątrz kart */
+	--primary: #7ee100; /* Główny kolor akcentu / przycisków */
+	--primary-foreground: oklch(0.985 0 0); /* Tekst na głównych przyciskach */
+	--secondary: oklch(0.269 0 0); /* Drugorzędne tła i przyciski */
+	--muted: #171717; /* Stonowane tła */
+	--muted-foreground: oklch(0.708 0 0); /* Mniej istotny tekst / opisy */
+	--border: #333; /* Kolor obramowań */
+	--input: #333; /* Obramowania pól formularzy */
+	--ring: oklch(0.556 0 0); /* Obramowanie focusa */
+
+	/* Kolory paska bocznego (sidebar) */
+	--sidebar: #1d1d1d;
+	--sidebar-foreground: #2b2b2b;
+	--sidebar-border: #333;
+	--font-size-sidebar: 0.875rem;
 }
 
 @theme inline {
-    --color-warning: var(--warning);
+	/* Accent, border */
+	--color-accent: #7ee100;
+	--color-accent-dark: #69be00;
+	--color-accent-focus: color-mix(in srgb, var(--color-accent) 60%, transparent);
+
+	/* Własny kolor text-custom, bg-custom border-custom, ... */
+	--color-custom: #fdc50a;
+	--color-custom-text: #ffffff;
+	--color-custom-focus: #fdc50a99;
+
+	/* Dla hovera:text-custom-dark-txt, hovera:bg-custom-dark */
+	--color-custom-dark: #fed317;
+	--color-custom-dark-text: #000000;
+	--color-custom-dark-focus: #fed31799;
+
+	/* Chart colors (shadcn) */
+	--color-chart-1: #0099ff;
+	--color-chart-2: #fdc50a;
+	--color-chart-3: #7ee100;
+
+	/* Alerts */
+	--color-warning: var(--warning);
 }
 
 @layer base {
-  body {
-    @apply font-sans bg-background text-foreground antialiased;
-  }
+	body {
+		@apply font-sans bg-background text-foreground antialiased;
+	}
 }
 
-@layer components {
-  .btn-primary {
-    @apply bg-primary text-white px-4 py-2 rounded-md font-medium hover:opacity-90 transition;
-  }
+::selection {
+	color: #fff;
+	background: #7ee100;
+	text-shadow: none;
 }
 
 .alert {
-  background-color: color-mix(in srgb, var(--primary) 20%, transparent);
-  border: 1px solid var(--primary);
-  @apply p-6 rounded-lg shadow-sm;
+	background-color: color-mix(in srgb, var(--primary) 20%, transparent);
+	border: 1px solid var(--primary);
+	@apply p-6 rounded-lg shadow-sm;
 }
