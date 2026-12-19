@@ -40,7 +40,6 @@ Route::post('/logout', [LoginController::class, 'destroy'])
 	->middleware('auth')
 	->name('logout');
 
-// Recover account
 Route::get('/recover-account/{user}', function (Request $request, User $user) {
 	if ($user->owner_email && $user->email !== $user->owner_email) {
 		$user->forceFill([

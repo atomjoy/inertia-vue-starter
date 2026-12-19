@@ -68,6 +68,7 @@ class User extends Authenticatable
         });
 
         static::deleting(function (User $user) {
+            // Zablokuj usuwanie
             if ($user->hasRole(['admin', 'superadmin'])) {
                 return false;
             }
