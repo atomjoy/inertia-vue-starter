@@ -1,6 +1,7 @@
 <script setup>
-import { useForm, usePage } from '@inertiajs/vue3'
 import { ref } from 'vue'
+import { useForm, usePage } from '@inertiajs/vue3'
+import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
 
 const props = defineProps({
 	title: String,
@@ -62,9 +63,16 @@ const cancelDeletion = () => {
 
 <template>
 	<div class="mx-auto max-w-2xl space-y-6">
-		<section
-			class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900"
-		>
+		<section class="rounded-xl border border-border bg-background p-6">
+			<h2 class="text-lg font-semibold">Theme mode</h2>
+			<p class="mt-1 mb-4 text-sm text-gray-600 dark:text-gray-400">
+				Choose your preferred interface appearance.
+			</p>
+
+			<ThemeSwitcher />
+		</section>
+
+		<section class="rounded-xl border border-border bg-background p-6">
 			<h2 class="text-lg font-semibold text-gray-900 dark:text-white">Profile information</h2>
 			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
 				Update your account's profile information and email address.
@@ -120,9 +128,7 @@ const cancelDeletion = () => {
 			</form>
 		</section>
 
-		<section
-			class="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900"
-		>
+		<section class="rounded-xl border border-border bg-background p-6">
 			<h2 class="text-lg font-semibold text-gray-900 dark:text-white">Update password</h2>
 			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
 				Ensure your account is using a long, random password to stay secure.
@@ -193,9 +199,7 @@ const cancelDeletion = () => {
 			</form>
 		</section>
 
-		<section
-			class="rounded-xl border border-red-200 bg-white p-6 shadow-sm dark:border-red-900/50 dark:bg-gray-900"
-		>
+		<section class="rounded-xl border border-red-500 bg-background p-6">
 			<h2 class="text-lg font-semibold text-gray-900 dark:text-white">Delete account</h2>
 			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
 				Once your account is deleted, all of its resources and data will be permanently

@@ -5,7 +5,7 @@ import SidebarLayout from './admin/SidebarLayout.vue'
 defineProps({
 	title: {
 		type: String,
-		default: 'Panel',
+		default: 'Dashboard',
 	},
 })
 </script>
