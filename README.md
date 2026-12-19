@@ -9,6 +9,9 @@ composer update
 npm install
 npm run build
 php artisan serve
+
+# Superadmnin, test account
+php artisan migrate:fresh --seed
 ```
 
 ## Admin Panel
