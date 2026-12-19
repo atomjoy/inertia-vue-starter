@@ -23,7 +23,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->defaultPassword();
-        $this->resetPasswordEmail();
+        $this->resetPasswordEmailBlade();
     }
 
     public function defaultPassword()
@@ -35,6 +35,24 @@ class AppServiceProvider extends ServiceProvider
             return $this->app->isProduction()
                 ? $rule->letters()->mixedCase()->numbers()->symbols()->uncompromised()
                 : $rule;
+        });
+    }
+
+    public function resetPasswordEmailBlade()
+    {
+        // Password email view
+        ResetPassword::toMailUsing(function (object $notifiable, string $token) {
+            $url = url(route('password.reset', [
+                'token' => $token,
+                'email' => $notifiable->getEmailForPasswordReset(),
+            ], false));
+
+            return (new MailMessage)
+                ->subject(__('Reset your password'))
+                ->view('emails.password.reset-password', [
+                    'url' => $url,
+                    'user' => $notifiable,
+                ]);
         });
     }
 
