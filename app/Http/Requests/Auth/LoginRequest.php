@@ -24,9 +24,7 @@ class LoginRequest extends FormRequest
             'email' => [
                 'required',
                 'string',
-                app()->isLocal()
-                    ? 'email'
-                    : 'email:rfc,dns',
+                app()->environment(['local', 'testing']) ? 'email' : 'email:rfc,dns',
             ],
             'password' => ['required', 'string'],
         ];

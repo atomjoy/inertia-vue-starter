@@ -23,9 +23,7 @@ class RegisterRequest extends FormRequest
 				'string',
 				'lowercase',
 				'max:255',
-				app()->isLocal()
-					? 'email'
-					: 'email:rfc,dns',
+				app()->environment(['local', 'testing']) ? 'email' : 'email:rfc,dns',
 				Rule::unique(User::class),
 			],
 			'password' => ['required', 'confirmed', Password::defaults()],
