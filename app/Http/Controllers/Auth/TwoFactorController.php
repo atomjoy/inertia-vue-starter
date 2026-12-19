@@ -20,7 +20,10 @@ class TwoFactorController extends Controller
 			return redirect()->route('login');
 		}
 
-		return Inertia::render('auth/VerifyCode');
+		return Inertia::render('auth/VerifyCode', [
+			'title' => __('Verify your login'),
+			'status' => session('status'),
+		]);
 	}
 
 	public function store(Request $request): RedirectResponse

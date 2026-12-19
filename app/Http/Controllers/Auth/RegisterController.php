@@ -15,7 +15,10 @@ class RegisterController extends Controller
 {
 	public function create(): Response
 	{
-		return Inertia::render('auth/Register');
+		return Inertia::render('auth/Register', [
+			'title' => __('Create an account'),
+			'status' => session('status'),
+		]);
 	}
 
 	public function store(RegisterRequest $request): RedirectResponse

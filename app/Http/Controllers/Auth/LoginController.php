@@ -17,7 +17,10 @@ class LoginController extends Controller
 {
 	public function create(): Response
 	{
-		return Inertia::render('auth/Login');
+		return Inertia::render('auth/Login', [
+			'title' => __('Sign In'),
+			'status' => session('status'),
+		]);
 	}
 
 	// Logowanie z codem 2fa
