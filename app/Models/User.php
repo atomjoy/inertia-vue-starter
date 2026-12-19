@@ -19,6 +19,9 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
     use HasRoles;
 
+    // Force guard sanctum
+    protected $guard_name = 'web';
+
     /**
      * Get the attributes that should be cast.
      *
