@@ -1,5 +1,6 @@
 <script setup>
 import { useForm, usePage } from '@inertiajs/vue3'
+import { ref } from 'vue'
 
 const props = defineProps({
 	title: String,
@@ -7,6 +8,7 @@ const props = defineProps({
 })
 
 const user = usePage().props.auth.user
+const confirmingDeletion = ref(false)
 
 const profileForm = useForm({
 	name: user.name,
@@ -17,6 +19,10 @@ const passwordForm = useForm({
 	current_password: '',
 	password: '',
 	password_confirmation: '',
+})
+
+const deleteForm = useForm({
+	password: '',
 })
 
 const updateProfile = () => {
@@ -38,6 +44,19 @@ const updatePassword = () => {
 			}
 		},
 	})
+}
+
+const deleteAccount = () => {
+	deleteForm.delete('/profile', {
+		preserveScroll: true,
+		onFinish: () => deleteForm.reset(),
+	})
+}
+
+const cancelDeletion = () => {
+	confirmingDeletion.value = false
+	deleteForm.reset()
+	deleteForm.clearErrors()
 }
 </script>
 
@@ -170,6 +189,53 @@ const updatePassword = () => {
 					>
 						Saved.
 					</span>
+				</div>
+			</form>
+		</section>
+
+		<section
+			class="rounded-xl border border-red-200 bg-white p-6 shadow-sm dark:border-red-900/50 dark:bg-gray-900"
+		>
+			<h2 class="text-lg font-semibold text-gray-900 dark:text-white">Delete account</h2>
+			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+				Once your account is deleted, all of its resources and data will be permanently
+				deleted.
+			</p>
+
+			<div v-if="!confirmingDeletion" class="mt-6">
+				<button type="button" class="btn btn-danger" @click="confirmingDeletion = true">
+					Delete account
+				</button>
+			</div>
+
+			<form v-else @submit.prevent="deleteAccount" class="mt-6 space-y-4">
+				<div>
+					<label for="delete_password" class="label">
+						Enter your password to confirm
+					</label>
+					<input
+						id="delete_password"
+						v-model="deleteForm.password"
+						type="password"
+						placeholder="••••••••"
+						class="input"
+						:class="{ 'input-error': deleteForm.errors.password }"
+						required
+						autofocus
+					/>
+					<p v-if="deleteForm.errors.password" class="error-text">
+						{{ deleteForm.errors.password }}
+					</p>
+				</div>
+
+				<div class="flex items-center gap-3">
+					<button type="submit" class="btn btn-danger" :disabled="deleteForm.processing">
+						Confirm deletion
+					</button>
+
+					<button type="button" class="btn btn-secondary" @click="cancelDeletion">
+						Cancel
+					</button>
 				</div>
 			</form>
 		</section>
