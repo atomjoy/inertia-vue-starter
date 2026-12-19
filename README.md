@@ -10,7 +10,7 @@ npm install
 npm run build
 php artisan serve
 
-# Superadmnin admin@example.com password: password123
+# Superadmnin account: admin@example.com with password: password123
 php artisan migrate:fresh --seed
 ```
 
