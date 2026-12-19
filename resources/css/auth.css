@@ -5,7 +5,7 @@
 	select,
 	input[type='file'],
 	textarea {
-		@apply w-full rounded-lg px-3 py-3.5 border border-gray-200 text-sm focus:border-accent focus:ring-3 focus:ring-accent/10 focus:outline-none;
+		@apply w-full rounded-lg px-3 py-3.5 border border-border text-sm focus:border-accent focus:ring-3 focus:ring-accent/10 focus:outline-none;
 	}
 
 	/* Input ring shadow */
@@ -16,11 +16,11 @@
 
 	/* Kontener formularza */
 	.auth-wrapper {
-		@apply flex min-h-screen items-center justify-center bg-gray-100 px-4 dark:bg-gray-950;
+		@apply flex min-h-screen items-center justify-center bg-background px-4;
 	}
 
 	.auth-card {
-		@apply w-full max-w-md space-y-6 rounded-xl border border-gray-200 bg-white p-6 sm:p-8 dark:border-gray-800 dark:bg-gray-900;
+		@apply w-full max-w-md space-y-6 rounded-xl border border-border bg-background p-6 sm:p-8;
 	}
 
 	.auth-title {
