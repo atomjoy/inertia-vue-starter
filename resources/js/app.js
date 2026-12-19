@@ -7,7 +7,7 @@ import WebsiteLayout from '@/layouts/WebsiteLayout.vue'
 // import FallbackPageLayout from '@/layouts/FallbackPageLayout.vue'
 
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel'
-const noLayout = ['Welcome', 'Contact']
+const noLayout = ['Welcome']
 
 createInertiaApp({
 	title: (title) => (title ? `${title} - ${appName}` : appName),
@@ -15,8 +15,8 @@ createInertiaApp({
 		if (noLayout.some((prefix) => name.startsWith(prefix))) return null
 		if (name.startsWith('auth/')) return AuthLayout
 		if (name.startsWith('website/')) return WebsiteLayout
-		// if (name.startsWith('fallback/')) return FallbackPageLayout
 		// if (name.startsWith('settings/')) return [AppLayout, SettingsLayout]
+		// if (name.startsWith('fallback/')) return FallbackPageLayout
 		return AppLayout
 	},
 	withApp: (app) => {
