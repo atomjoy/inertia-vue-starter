@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Http\Resources\InertiaUserResource;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -39,10 +40,7 @@ class HandleInertiaRequests extends Middleware
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
-                // 'user' => $request->user() ? new InertiaUserResource($request->user()) : null,
-                'roles' => fn() => $request->user()?->getRoleNames() ?? [],
-                'permissions' => fn() => $request->user()?->getDirectPermissions()->pluck('name') ?? [],
+                'user' => $request->user() ? new InertiaUserResource($request->user()) : null,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
             'flash' => [
