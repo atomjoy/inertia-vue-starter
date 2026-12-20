@@ -9,24 +9,28 @@ const flashMessage = computed(() => page.props.flash.message)
 </script>
 
 <template>
-	<h1 class="text-2xl font-semibold my-4">Vue Inertia Works ...</h1>
+	<div class="p-6 min-h-screen">
+		<h1 class="text-2xl font-semibold my-4">Vue Inertia Works ...</h1>
 
-	<span v-if="user">Zalogowano jako: {{ user.name }}</span>
+		<span v-if="user">Zalogowano jako: {{ user.name }}</span>
 
-	<div v-if="flashMessage" class="alert">
-		{{ flashMessage }}
+		<div v-if="flashMessage" class="alert">
+			{{ flashMessage }}
+		</div>
+
+		<h2 class="text-lg font-semibold my-4">Inertia Props</h2>
+		<p>{{ $page.props }}</p>
+
+		<h2 class="text-lg font-semibold my-4">Card title</h2>
+		<p class="mt-2">Opis, który w trybie ciemnym zmienia odcień na jaśniejszy szary.</p>
+
+		<h2 class="text-lg font-semibold my-4">Theme</h2>
+		<PillThemeSwitcher />
+
+		<h2 class="text-lg font-semibold my-4">Links</h2>
+		<nav>
+			<a href="/dashboard" class="my-4 mr-4 btn btn-primary">Dashboard</a>
+			<a href="/login" class="my-4 mr-4 btn btn-primary">Login</a>
+		</nav>
 	</div>
-
-	<h2 class="text-lg font-semibold my-4">Inertia Props</h2>
-	<p>{{ $page.props }}</p>
-
-	<h2 class="text-lg font-semibold my-4">Card title</h2>
-	<p class="mt-2">Opis, który w trybie ciemnym zmienia odcień na jaśniejszy szary.</p>
-
-	<h2 class="text-lg font-semibold my-4">Theme</h2>
-	<PillThemeSwitcher />
-
-	<h2 class="text-lg font-semibold my-4">Links</h2>
-	<a href="/dashboard" class="my-4 mr-4 btn btn-primary">Dashboard</a>
-	<a href="/login" class="my-4 mr-4 btn btn-primary">Login</a>
 </template>

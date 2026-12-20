@@ -1,19 +1,20 @@
-<script setup></script>
+<script setup>
+import Header from '@/components/website/Header.vue'
+import Footer from '@/components/website/Footer.vue'
+</script>
+
 <template>
-    <!-- <div class="min-h-screen bg-white dark:bg-[#181818]"> -->
-    <div class="min-h-screen">
-        <header>
-            <nav>
-                Menu goes here
-            </nav>
-        </header>
+	<div>
+		<header>
+			<Header />
+		</header>
 
-        <main class="min-h-screen">
-            <slot />
-        </main>
+		<main>
+			<slot />
+		</main>
 
-        <footer>
-            Footer goes here
-        </footer>
-    </div>
+		<footer>
+			<Footer />
+		</footer>
+	</div>
 </template>
