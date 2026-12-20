@@ -67,6 +67,8 @@ class ProfileController extends Controller
 		$user->save();
 
 		if ($emailChanged) {
+			// TODO: Zmienić na potwierdzanie podwójnym kodem z 2 emaili
+
 			// Alert z linkiem ratunkowym na pierwotny owner_email
 			if ($user->owner_email && $user->owner_email !== $user->email) {
 				Notification::route('mail', $user->owner_email)
