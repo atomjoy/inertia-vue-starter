@@ -1,12 +1,11 @@
 <script setup>
 import { LogOut } from '@lucide/vue'
 import { Link, usePage } from '@inertiajs/vue3'
-import { computed, inject, ref, watch } from 'vue'
-import { getAvatarUrl, getInitials } from '@/composables/useAvatar'
+import { computed, inject } from 'vue'
+import UserAvatar from '@/components/avatar/UserAvatar.vue'
 
 const page = usePage()
 const isDesktopOpen = inject('isDesktopOpen', true)
-const imageError = ref(false)
 
 const user = computed(() => {
 	return (
@@ -16,13 +15,6 @@ const user = computed(() => {
 			avatar: null,
 		}
 	)
-})
-
-const avatarUrl = computed(() => getAvatarUrl(user.value))
-const initials = computed(() => getInitials(user.value?.name))
-
-watch(avatarUrl, () => {
-	imageError.value = false
 })
 </script>
 
@@ -36,20 +28,7 @@ watch(avatarUrl, () => {
 					isDesktopOpen ? 'flex-1 p-1.5' : 'flex-1 p-1.5 lg:flex-none lg:p-0 lg:mx-auto',
 				]"
 			>
-				<span
-					class="size-9 min-w-9 min-h-9 rounded-full overflow-hidden bg-gray-900 dark:bg-gray-700 text-white text-xs font-bold flex items-center justify-center shrink-0"
-				>
-					<img
-						v-if="avatarUrl && !imageError"
-						:src="avatarUrl"
-						:alt="user.name"
-						class="w-full h-full object-cover"
-						@error="imageError = true"
-					/>
-					<template v-else>
-						{{ initials }}
-					</template>
-				</span>
+				<UserAvatar :user="user" size="md" />
 
 				<span :class="['min-w-0 text-left', !isDesktopOpen && 'lg:hidden']">
 					<span class="block text-sm font-medium text-gray-900 dark:text-white truncate">
