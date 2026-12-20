@@ -50,7 +50,7 @@ class ProfileController extends Controller
 			'password' => Hash::make($validated['password']),
 		]);
 
-		return back();
+		return back()->with('status', __('Password updated'));
 	}
 
 	public function destroy(Request $request): RedirectResponse

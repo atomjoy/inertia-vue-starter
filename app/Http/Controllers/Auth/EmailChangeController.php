@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Models\PendingEmailChange;
 use App\Http\Controllers\Controller;
 use App\Notifications\Auth\EmailChangeCodeNotification;
-use App\Notifications\Auth\EmailChangedAlert;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
@@ -91,11 +90,6 @@ class EmailChangeController extends Controller
 			'email' => $pending->new_email,
 			'email_verified_at' => now(),
 		])->save();
-
-		if ($user->owner_email) {
-			Notification::route('mail', $user->owner_email)
-				->notify(new EmailChangedAlert($user, $pending->new_email));
-		}
 
 		$pending->delete();
 
