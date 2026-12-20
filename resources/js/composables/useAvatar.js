@@ -2,7 +2,13 @@ export function getAvatarUrl(user) {
 	const path = user?.avatar || user?.avatar_image
 	if (!path) return null
 
-	if (path.startsWith('http') || path.startsWith('/storage/') || path.startsWith('/image/')) {
+	if (
+		path.startsWith('http') ||
+		path.startsWith('/storage/') ||
+		path.startsWith('/image/') ||
+		path.startsWith('blob:') ||
+		path.startsWith('data:')
+	) {
 		return path
 	}
 

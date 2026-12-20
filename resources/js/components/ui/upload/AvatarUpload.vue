@@ -1,10 +1,11 @@
 <script setup>
-import { ref, onUnmounted } from 'vue'
+import { ref, computed, onUnmounted } from 'vue'
+import UserAvatar from '@/components/avatar/UserAvatar.vue'
 
 const props = defineProps({
-	currentUrl: {
-		type: String,
-		default: null,
+	user: {
+		type: Object,
+		default: () => ({}),
 	},
 	error: {
 		type: String,
@@ -14,8 +15,14 @@ const props = defineProps({
 
 const model = defineModel()
 const fileInput = ref(null)
-const preview = ref(props.currentUrl)
+const preview = ref(null)
 let objectUrl = null
+
+// Overwrite
+const avatarUser = computed(() => ({
+	...props.user,
+	avatar: preview.value || props.user?.avatar || props.user?.avatar_image,
+}))
 
 const selectFile = (event) => {
 	const file = event.target.files[0]
@@ -38,10 +45,9 @@ onUnmounted(() => {
 		<button
 			type="button"
 			@click="fileInput.click()"
-			class="relative group size-24 rounded-full bg-sidebar-background overflow-hidden flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-accent"
+			class="relative group size-24 rounded-full overflow-hidden flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-accent cursor-pointer"
 		>
-			<img v-if="preview" :src="preview" alt="Avatar" class="size-full object-cover" />
-			<span v-else class="text-xs text-gray-400">No photo</span>
+			<UserAvatar :user="avatarUser" class="size-full text-2xl" />
 
 			<div
 				class="absolute inset-0 bg-black/40 text-white text-xs font-medium grid place-items-center text-center leading-none opacity-0 group-hover:opacity-100 transition-opacity"

@@ -135,7 +135,7 @@ const cancelDeletion = () => {
 			<form @submit.prevent="updateProfile" class="mt-6 space-y-4">
 				<AvatarUpload
 					v-model="profileForm.avatar"
-					:current-url="avatarUrl"
+					:user="user"
 					:error="profileForm.errors.avatar"
 				/>
 

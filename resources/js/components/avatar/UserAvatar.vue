@@ -28,6 +28,7 @@ const sizeClasses = computed(() => {
 			md: 'size-9 min-w-9 min-h-9 text-xs',
 			lg: 'size-12 min-w-12 min-h-12 text-sm',
 			xl: 'size-20 min-w-20 min-h-20 text-xl',
+			'2xl': 'size-24 min-w-24 min-h-24 text-2xl',
 		}[props.size] || 'size-9 min-w-9 min-h-9 text-xs'
 	)
 })
