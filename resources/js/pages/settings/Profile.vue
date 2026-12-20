@@ -3,7 +3,6 @@ import { ref, computed } from 'vue'
 import { useForm, usePage, router } from '@inertiajs/vue3'
 import AvatarUpload from '@/components/ui/upload/AvatarUpload.vue'
 import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
-import { getAvatarUrl } from '@/composables/useAvatar'
 
 const props = defineProps({
 	title: String,
@@ -16,7 +15,6 @@ const props = defineProps({
 
 const page = usePage()
 const user = computed(() => page.props.auth.user)
-const avatarUrl = computed(() => getAvatarUrl(user.value))
 const confirmingDeletion = ref(false)
 const cancellingEmailChange = ref(false)
 
