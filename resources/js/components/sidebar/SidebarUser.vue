@@ -1,18 +1,33 @@
 <script setup>
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 import { LogOut } from '@lucide/vue'
 
 const page = usePage()
 const isDesktopOpen = inject('isDesktopOpen', true)
+const imageError = ref(false)
 
 const user = computed(() => {
 	return (
 		page.props.auth?.user ?? {
 			name: 'Użytkownik',
 			email: 'user@example.com',
+			avatar: null,
 		}
 	)
+})
+
+const avatarUrl = computed(() => {
+	const path = user.value?.avatar || user.value?.avatar_image
+	if (!path) return null
+	if (path.startsWith('http') || path.startsWith('/storage/')) {
+		return path
+	}
+	return `/storage/${path.replace(/^\/+/, '')}`
+})
+
+watch(avatarUrl, () => {
+	imageError.value = false
 })
 
 const initials = computed(() => {
@@ -37,9 +52,18 @@ const initials = computed(() => {
 				]"
 			>
 				<span
-					class="size-9 min-w-9 min-h-9 rounded-full bg-gray-900 dark:bg-gray-700 text-white text-xs font-bold flex items-center justify-center shrink-0"
+					class="size-9 min-w-9 min-h-9 rounded-full overflow-hidden bg-gray-900 dark:bg-gray-700 text-white text-xs font-bold flex items-center justify-center shrink-0"
 				>
-					{{ initials }}
+					<img
+						v-if="avatarUrl && !imageError"
+						:src="avatarUrl"
+						:alt="user.name"
+						class="w-full h-full object-cover"
+						@error="imageError = true"
+					/>
+					<template v-else>
+						{{ initials }}
+					</template>
 				</span>
 
 				<span :class="['min-w-0 text-left', !isDesktopOpen && 'lg:hidden']">
