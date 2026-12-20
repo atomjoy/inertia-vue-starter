@@ -20,7 +20,6 @@ class AdminSeeder extends Seeder
         $admin = User::firstOrCreate(
             ['email' => $email],
             [
-                'owner_email' => $email,
                 'name' => env('ADMIN_NAME', 'Administrator'),
                 'password' => Hash::make(env('ADMIN_PASSWORD', 'password123')),
                 'email_verified_at' => now(),

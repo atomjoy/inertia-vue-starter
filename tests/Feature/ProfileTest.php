@@ -2,15 +2,16 @@
 
 namespace Tests\Feature;
 
+use App\Models\PendingEmailChange;
 use App\Models\User;
-use App\Notifications\Auth\EmailChangedAlert;
-use Illuminate\Notifications\AnonymousNotifiable;
+use App\Notifications\Auth\EmailChangeCodeNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Notifications\AnonymousNotifiable;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
-use Spatie\Permission\Models\Role;
 use Inertia\Testing\AssertableInertia as Assert;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 class ProfileTest extends TestCase
@@ -27,27 +28,6 @@ class ProfileTest extends TestCase
             ->assertInertia(fn(Assert $page) => $page->component('settings/Profile'));
     }
 
-    public function test_profile_information_can_be_updated(): void
-    {
-        $user = User::factory()->create();
-
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => 'Updated Name',
-                'email' => 'updated@example.com',
-                'current_password' => 'password',
-            ]);
-
-        $response
-            ->assertSessionHasNoErrors()
-            ->assertRedirect();
-
-        $user->refresh();
-        $this->assertEquals('Updated Name', $user->name);
-        $this->assertEquals('updated@example.com', $user->email);
-    }
-
     public function test_profile_name_can_be_updated_without_current_password(): void
     {
         $user = User::factory()->create();
@@ -55,15 +35,146 @@ class ProfileTest extends TestCase
         $response = $this
             ->actingAs($user)
             ->patch('/profile', [
-                'name' => 'Only Name Updated',
-                'email' => $user->email,
+                'name' => 'Updated Name',
             ]);
 
         $response
             ->assertSessionHasNoErrors()
             ->assertRedirect();
 
-        $this->assertEquals('Only Name Updated', $user->refresh()->name);
+        $this->assertEquals('Updated Name', $user->refresh()->name);
+    }
+
+    public function test_email_change_request_sends_two_codes_and_stores_pending_record(): void
+    {
+        Notification::fake();
+
+        $user = User::factory()->create([
+            'email' => 'old@example.com',
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->post('/profile/email-change', [
+                'email' => 'new@example.com',
+                'current_password' => 'password',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect();
+
+        // Stary e-mail w tabeli users nadal bez zmian
+        $this->assertEquals('old@example.com', $user->refresh()->email);
+
+        // Rekord oczekujący utworzony w bazie
+        $pending = PendingEmailChange::where('user_id', $user->id)->first();
+        $this->assertNotNull($pending);
+        $this->assertEquals('new@example.com', $pending->new_email);
+
+        // Kod na stary e-mail wysłany do Usera
+        Notification::assertSentTo(
+            $user,
+            EmailChangeCodeNotification::class,
+            fn($notification) => $notification->type === 'old' && $notification->code === $pending->old_email_code
+        );
+
+        // Kod na nowy e-mail wysłany On-Demand
+        Notification::assertSentTo(
+            new AnonymousNotifiable,
+            EmailChangeCodeNotification::class,
+            fn($notification, $channels, $notifiable) => $notifiable->routes['mail'] === 'new@example.com'
+                && $notification->type === 'new'
+                && $notification->code === $pending->new_email_code
+        );
+    }
+
+    public function test_email_change_requires_current_password(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post('/profile/email-change', [
+                'email' => 'new@example.com',
+                'current_password' => 'wrong-password',
+            ])
+            ->assertSessionHasErrors('current_password');
+
+        $this->assertDatabaseMissing('pending_email_changes', ['user_id' => $user->id]);
+    }
+
+    public function test_email_can_be_updated_with_both_valid_codes(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'old@example.com',
+        ]);
+
+        $pending = PendingEmailChange::create([
+            'user_id' => $user->id,
+            'new_email' => 'new@example.com',
+            'old_email_code' => '111111',
+            'new_email_code' => '222222',
+            'expires_at' => now()->addMinutes(15),
+        ]);
+
+        $response = $this
+            ->actingAs($user)
+            ->post('/profile/email-change/verify', [
+                'old_email_code' => '111111',
+                'new_email_code' => '222222',
+            ]);
+
+        $response
+            ->assertSessionHasNoErrors()
+            ->assertRedirect();
+
+        $this->assertEquals('new@example.com', $user->refresh()->email);
+        $this->assertDatabaseMissing('pending_email_changes', ['id' => $pending->id]);
+    }
+
+    public function test_email_verification_fails_with_invalid_codes_and_increments_attempts(): void
+    {
+        $user = User::factory()->create([
+            'email' => 'old@example.com',
+        ]);
+
+        $pending = PendingEmailChange::create([
+            'user_id' => $user->id,
+            'new_email' => 'new@example.com',
+            'old_email_code' => '111111',
+            'new_email_code' => '222222',
+            'expires_at' => now()->addMinutes(15),
+        ]);
+
+        $this->actingAs($user)
+            ->post('/profile/email-change/verify', [
+                'old_email_code' => '999999',
+                'new_email_code' => '222222',
+            ])
+            ->assertSessionHasErrors('old_email_code');
+
+        $this->assertEquals('old@example.com', $user->refresh()->email);
+        $this->assertEquals(1, $pending->refresh()->attempts);
+    }
+
+    public function test_pending_email_change_can_be_cancelled(): void
+    {
+        $user = User::factory()->create();
+
+        $pending = PendingEmailChange::create([
+            'user_id' => $user->id,
+            'new_email' => 'new@example.com',
+            'old_email_code' => '111111',
+            'new_email_code' => '222222',
+            'expires_at' => now()->addMinutes(15),
+        ]);
+
+        $this->actingAs($user)
+            ->delete('/profile/email-change')
+            ->assertSessionHasNoErrors()
+            ->assertRedirect();
+
+        $this->assertDatabaseMissing('pending_email_changes', ['id' => $pending->id]);
     }
 
     public function test_password_cannot_be_updated_with_wrong_current_password(): void
@@ -91,111 +202,15 @@ class ProfileTest extends TestCase
 
         $response->assertRedirect('/');
         $this->assertGuest();
-
-        // Z soft delete
         $this->assertSoftDeleted($user);
-
-        // Bez soft delete
-        // $this->assertDatabaseMissing('users', ['id' => $user->id]);
     }
 
-    public function test_email_change_requires_current_password(): void
-    {
-        $user = User::factory()->create();
-
-        $response = $this
-            ->actingAs($user)
-            ->patch('/profile', [
-                'name' => $user->name,
-                'email' => 'new@example.com',
-            ]);
-
-        $response->assertSessionHasErrors('current_password');
-        $this->assertNotEquals('new@example.com', $user->refresh()->email);
-    }
-
-    public function test_owner_email_cannot_be_overwritten_on_update(): void
-    {
-        $user = User::factory()->create([
-            'email' => 'owner@example.com',
-            'owner_email' => 'owner@example.com',
-        ]);
-
-        $user->forceFill(['owner_email' => 'attacker@example.com'])->save();
-
-        $this->assertEquals('owner@example.com', $user->refresh()->owner_email);
-    }
-
-    public function test_email_change_sends_alert_to_owner_email(): void
-    {
-        Notification::fake();
-
-        $user = User::factory()->create([
-            'email' => 'owner@example.com',
-            'owner_email' => 'owner@example.com',
-        ]);
-
-        $this->actingAs($user)
-            ->patch('/profile', [
-                'name' => $user->name,
-                'email' => 'changed@example.com',
-                'current_password' => 'password',
-            ])
-            ->assertSessionHasNoErrors();
-
-        Notification::assertSentTo(
-            new AnonymousNotifiable,
-            EmailChangedAlert::class,
-            function ($notification, $channels, $notifiable) {
-                return $notifiable->routes['mail'] === 'owner@example.com';
-            }
-        );
-    }
-
-    public function test_account_can_be_recovered_via_signed_owner_email_link(): void
-    {
-        $user = User::factory()->create([
-            'email' => 'hacker@example.com',
-            'owner_email' => 'owner@example.com',
-            'password' => Hash::make('hacker-password'),
-        ]);
-
-        $recoveryUrl = URL::temporarySignedRoute(
-            'account.recover-owner-email',
-            now()->addDays(7),
-            ['user' => $user->id]
-        );
-
-        $response = $this->get($recoveryUrl);
-
-        $response->assertRedirect(route('login'));
-
-        $user->refresh();
-        $this->assertEquals('owner@example.com', $user->email);
-        $this->assertFalse(Hash::check('hacker-password', $user->password));
-    }
-
-    public function test_admin_cannot_change_email_or_delete_account(): void
+    public function test_admin_cannot_delete_account(): void
     {
         $adminRole = Role::firstOrCreate(['name' => 'admin']);
-        $admin = User::factory()->create([
-            'email' => 'admin@example.com',
-            'owner_email' => 'admin@example.com',
-        ]);
+        $admin = User::factory()->create(['email' => 'admin@example.com']);
         $admin->assignRole($adminRole);
 
-        // 1. Próba zmiany maila przez admina
-        $this->actingAs($admin)
-            ->patch('/profile', [
-                'name' => 'Admin Updated',
-                'email' => 'new-admin@example.com',
-                'current_password' => 'password',
-            ])
-            ->assertSessionHasErrors('email');
-
-        $this->assertEquals('admin@example.com', $admin->refresh()->email);
-
-        // 2. Próba usunięcia konta przez admina
         $this->actingAs($admin)
             ->delete('/profile', [
                 'password' => 'password',

@@ -1,21 +1,34 @@
 <script setup>
 import { ref, computed } from 'vue'
-import { useForm, usePage } from '@inertiajs/vue3'
+import { useForm, usePage, router } from '@inertiajs/vue3'
 import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
 
 const props = defineProps({
 	title: String,
 	status: String,
+	pendingEmail: {
+		type: String,
+		default: null,
+	},
 })
 
 const page = usePage()
 const user = computed(() => page.props.auth.user)
 const confirmingDeletion = ref(false)
+const cancellingEmailChange = ref(false)
 
 const profileForm = useForm({
 	name: user.value?.name ?? '',
-	email: user.value?.email ?? '',
+})
+
+const emailRequestForm = useForm({
+	email: '',
 	current_password: '',
+})
+
+const emailVerifyForm = useForm({
+	old_email_code: '',
+	new_email_code: '',
 })
 
 const passwordForm = useForm({
@@ -28,24 +41,37 @@ const deleteForm = useForm({
 	password: '',
 })
 
-const emailChanged = computed(() => {
-	return (
-		(profileForm.email ?? '').trim().toLowerCase() !==
-		(user.value?.email ?? '').trim().toLowerCase()
-	)
-})
-
 const updateProfile = () => {
 	profileForm.patch('/profile', {
 		preserveScroll: true,
-		onSuccess: () => {
-			profileForm.reset('current_password')
-		},
+	})
+}
+
+const requestEmailChange = () => {
+	emailRequestForm.post('/profile/email-change', {
+		preserveScroll: true,
+		onSuccess: () => emailRequestForm.reset(),
 		onError: () => {
-			if (profileForm.errors.current_password) {
-				profileForm.reset('current_password')
+			if (emailRequestForm.errors.current_password) {
+				emailRequestForm.reset('current_password')
 			}
 		},
+	})
+}
+
+const verifyEmailChange = () => {
+	emailVerifyForm.post('/profile/email-change/verify', {
+		preserveScroll: true,
+		onSuccess: () => emailVerifyForm.reset(),
+	})
+}
+
+const cancelEmailChange = () => {
+	router.delete('/profile/email-change', {
+		preserveScroll: true,
+		onStart: () => (cancellingEmailChange.value = true),
+		onFinish: () => (cancellingEmailChange.value = false),
+		onSuccess: () => emailVerifyForm.reset(),
 	})
 }
 
@@ -92,7 +118,7 @@ const cancelDeletion = () => {
 		<section class="rounded-xl border border-border bg-background p-6">
 			<h2 class="text-lg font-semibold text-gray-900 dark:text-white">Profile information</h2>
 			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-				Update your account's profile information and email address.
+				Update your account's display name.
 			</p>
 
 			<form @submit.prevent="updateProfile" class="mt-6 space-y-4">
@@ -112,35 +138,30 @@ const cancelDeletion = () => {
 				</div>
 
 				<div>
-					<label for="email" class="label">Email</label>
+					<label for="bio" class="label">Bio</label>
 					<input
-						id="email"
-						v-model="profileForm.email"
-						type="email"
+						id="bio"
+						v-model="profileForm.bio"
+						type="text"
 						class="input"
-						:class="{ 'input-error': profileForm.errors.email }"
-						required
+						:class="{ 'input-error': profileForm.errors.bio }"
 					/>
-					<p v-if="profileForm.errors.email" class="error-text">
-						{{ profileForm.errors.email }}
+					<p v-if="profileForm.errors.bio" class="error-text">
+						{{ profileForm.errors.bio }}
 					</p>
 				</div>
 
-				<div v-if="emailChanged || profileForm.errors.current_password">
-					<label for="profile_current_password" class="label">
-						Current password (required to change email)
-					</label>
+				<div>
+					<label for="website" class="label">Website</label>
 					<input
-						id="profile_current_password"
-						v-model="profileForm.current_password"
-						type="password"
-						autocomplete="current-password"
+						id="website"
+						v-model="profileForm.website"
+						type="text"
 						class="input"
-						:class="{ 'input-error': profileForm.errors.current_password }"
-						required
+						:class="{ 'input-error': profileForm.errors.website }"
 					/>
-					<p v-if="profileForm.errors.current_password" class="error-text">
-						{{ profileForm.errors.current_password }}
+					<p v-if="profileForm.errors.website" class="error-text">
+						{{ profileForm.errors.website }}
 					</p>
 				</div>
 
@@ -158,6 +179,137 @@ const cancelDeletion = () => {
 						class="text-sm font-medium text-green-600 dark:text-green-400"
 					>
 						Saved.
+					</span>
+				</div>
+			</form>
+		</section>
+
+		<section class="rounded-xl border border-border bg-background p-6">
+			<h2 class="text-lg font-semibold text-gray-900 dark:text-white">Email address</h2>
+			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
+				Current email:
+				<span class="font-medium text-gray-900 dark:text-white">{{ user?.email }}</span
+				>. Changing your email requires verification codes sent to both your current and new
+				addresses.
+			</p>
+
+			<form v-if="pendingEmail" @submit.prevent="verifyEmailChange" class="mt-6 space-y-4">
+				<div
+					class="rounded-lg border border-border p-3 text-sm text-gray-600 dark:text-gray-400"
+				>
+					Verification codes have been sent to
+					<strong class="text-gray-900 dark:text-white">{{ user?.email }}</strong>
+					and
+					<strong class="text-gray-900 dark:text-white">{{ pendingEmail }}</strong
+					>.
+				</div>
+
+				<div>
+					<label for="old_email_code" class="label">
+						Code from current email ({{ user?.email }})
+					</label>
+					<input
+						id="old_email_code"
+						v-model="emailVerifyForm.old_email_code"
+						type="text"
+						inputmode="numeric"
+						maxlength="6"
+						placeholder="000000"
+						class="input"
+						:class="{ 'input-error': emailVerifyForm.errors.old_email_code }"
+						required
+					/>
+					<p v-if="emailVerifyForm.errors.old_email_code" class="error-text">
+						{{ emailVerifyForm.errors.old_email_code }}
+					</p>
+				</div>
+
+				<div>
+					<label for="new_email_code" class="label">
+						Code from new email ({{ pendingEmail }})
+					</label>
+					<input
+						id="new_email_code"
+						v-model="emailVerifyForm.new_email_code"
+						type="text"
+						inputmode="numeric"
+						maxlength="6"
+						placeholder="000000"
+						class="input"
+						:class="{ 'input-error': emailVerifyForm.errors.new_email_code }"
+						required
+					/>
+					<p v-if="emailVerifyForm.errors.new_email_code" class="error-text">
+						{{ emailVerifyForm.errors.new_email_code }}
+					</p>
+				</div>
+
+				<div class="flex items-center gap-3">
+					<button
+						type="submit"
+						class="btn btn-primary"
+						:disabled="emailVerifyForm.processing"
+					>
+						Verify & update email
+					</button>
+
+					<button
+						type="button"
+						class="btn btn-secondary"
+						:disabled="cancellingEmailChange"
+						@click="cancelEmailChange"
+					>
+						Cancel
+					</button>
+				</div>
+			</form>
+
+			<form v-else @submit.prevent="requestEmailChange" class="mt-6 space-y-4">
+				<div>
+					<label for="new_email" class="label">New email address</label>
+					<input
+						id="new_email"
+						v-model="emailRequestForm.email"
+						type="email"
+						class="input"
+						:class="{ 'input-error': emailRequestForm.errors.email }"
+						required
+					/>
+					<p v-if="emailRequestForm.errors.email" class="error-text">
+						{{ emailRequestForm.errors.email }}
+					</p>
+				</div>
+
+				<div>
+					<label for="email_current_password" class="label">Current password</label>
+					<input
+						id="email_current_password"
+						v-model="emailRequestForm.current_password"
+						type="password"
+						autocomplete="current-password"
+						class="input"
+						:class="{ 'input-error': emailRequestForm.errors.current_password }"
+						required
+					/>
+					<p v-if="emailRequestForm.errors.current_password" class="error-text">
+						{{ emailRequestForm.errors.current_password }}
+					</p>
+				</div>
+
+				<div class="flex items-center gap-4">
+					<button
+						type="submit"
+						class="btn btn-primary"
+						:disabled="emailRequestForm.processing"
+					>
+						Send verification codes
+					</button>
+
+					<span
+						v-if="emailVerifyForm.recentlySuccessful"
+						class="text-sm font-medium text-green-600 dark:text-green-400"
+					>
+						Email updated.
 					</span>
 				</div>
 			</form>

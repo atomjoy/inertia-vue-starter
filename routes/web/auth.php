@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\Auth\EmailChangeController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use Illuminate\Support\Facades\Route;
@@ -36,29 +37,16 @@ Route::middleware('guest')->group(function () {
 		->name('password.store');
 });
 
+// Change email
+Route::middleware(['auth', 'throttle:10,1'])->group(function () {
+	Route::post('/profile/email-change', [EmailChangeController::class, 'store'])
+		->name('email-change.store');
+	Route::post('/profile/email-change/verify', [EmailChangeController::class, 'verify'])
+		->name('email-change.verify');
+	Route::delete('/profile/email-change', [EmailChangeController::class, 'destroy'])
+		->name('email-change.destroy');
+});
+
 Route::post('/logout', [LoginController::class, 'destroy'])
 	->middleware('auth')
 	->name('logout');
-
-Route::get('/recover-account/{user}', function (Request $request, User $user) {
-	if ($user->owner_email && $user->email !== $user->owner_email) {
-		$user->forceFill([
-			'email' => $user->owner_email,
-			'password' => bcrypt(Str::random(40)),
-			'remember_token' => Str::random(60),
-		])->save();
-
-		if (config('session.driver') === 'database') {
-			DB::table(config('session.table', 'sessions'))
-				->where('user_id', $user->id)
-				->delete();
-		}
-	}
-
-	Auth::logout();
-	$request->session()->invalidate();
-	$request->session()->regenerateToken();
-
-	return redirect()->route('login')
-		->with('status', 'Your original email address has been restored. Please use "Forgot your password?" to set a new password.');
-})->middleware(['signed', 'throttle:5,1'])->name('account.recover-owner-email');
