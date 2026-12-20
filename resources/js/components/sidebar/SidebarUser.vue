@@ -1,8 +1,8 @@
 <script setup>
-import { LogOut } from '@lucide/vue'
-import { Link, usePage } from '@inertiajs/vue3'
-import { computed, inject } from 'vue'
 import UserAvatar from '@/components/avatar/UserAvatar.vue'
+import { LogOut } from '@lucide/vue'
+import { computed, inject } from 'vue'
+import { Link, usePage } from '@inertiajs/vue3'
 
 const page = usePage()
 const isDesktopOpen = inject('isDesktopOpen', true)
@@ -10,8 +10,8 @@ const isDesktopOpen = inject('isDesktopOpen', true)
 const user = computed(() => {
 	return (
 		page.props.auth?.user ?? {
-			name: 'Użytkownik',
-			email: 'user@example.com',
+			name: 'Guest',
+			email: 'guest@example.com',
 			avatar: null,
 		}
 	)
@@ -46,7 +46,7 @@ const user = computed(() => {
 					method="post"
 					as="button"
 					type="button"
-					title="Wyloguj się"
+					title="Log out"
 					class="p-2 rounded hover:text-red-600 hover:bg-muted transition-colors cursor-pointer"
 				>
 					<LogOut :size="20" />
