@@ -1,7 +1,8 @@
 <script setup>
-import { computed, inject, ref, watch } from 'vue'
-import { Link, usePage } from '@inertiajs/vue3'
 import { LogOut } from '@lucide/vue'
+import { Link, usePage } from '@inertiajs/vue3'
+import { computed, inject, ref, watch } from 'vue'
+import { getAvatarUrl, getInitials } from '@/composables/useAvatar'
 
 const page = usePage()
 const isDesktopOpen = inject('isDesktopOpen', true)
@@ -17,27 +18,11 @@ const user = computed(() => {
 	)
 })
 
-const avatarUrl = computed(() => {
-	const path = user.value?.avatar || user.value?.avatar_image
-	if (!path) return null
-	if (path.startsWith('http') || path.startsWith('/storage/')) {
-		return path
-	}
-	return `/storage/${path.replace(/^\/+/, '')}`
-})
+const avatarUrl = computed(() => getAvatarUrl(user.value))
+const initials = computed(() => getInitials(user.value?.name))
 
 watch(avatarUrl, () => {
 	imageError.value = false
-})
-
-const initials = computed(() => {
-	const name = user.value?.name || 'U'
-	return name
-		.split(' ')
-		.map((part) => part[0])
-		.slice(0, 2)
-		.join('')
-		.toUpperCase()
 })
 </script>
 

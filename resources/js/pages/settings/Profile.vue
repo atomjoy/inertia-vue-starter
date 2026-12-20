@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { useForm, usePage, router } from '@inertiajs/vue3'
 import AvatarUpload from '@/components/ui/upload/AvatarUpload.vue'
 import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
+import { getAvatarUrl } from '@/composables/useAvatar'
 
 const props = defineProps({
 	title: String,
@@ -15,6 +16,7 @@ const props = defineProps({
 
 const page = usePage()
 const user = computed(() => page.props.auth.user)
+const avatarUrl = computed(() => getAvatarUrl(user.value))
 const confirmingDeletion = ref(false)
 const cancellingEmailChange = ref(false)
 
@@ -127,13 +129,13 @@ const cancelDeletion = () => {
 		<section class="rounded-xl border border-border bg-background p-6">
 			<h2 class="text-lg font-semibold text-gray-900 dark:text-white">Profile information</h2>
 			<p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-				Update your account's display name.
+				Update your account's details.
 			</p>
 
 			<form @submit.prevent="updateProfile" class="mt-6 space-y-4">
 				<AvatarUpload
 					v-model="profileForm.avatar"
-					:current-url="user.avatar ? `/storage/${user.avatar}` : null"
+					:current-url="avatarUrl"
 					:error="profileForm.errors.avatar"
 				/>
 
