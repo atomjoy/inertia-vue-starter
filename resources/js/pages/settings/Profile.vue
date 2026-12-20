@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useForm, usePage, router } from '@inertiajs/vue3'
+import AvatarUpload from '@/components/ui/upload/AvatarUpload.vue'
 import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
 
 const props = defineProps({
@@ -18,7 +19,11 @@ const confirmingDeletion = ref(false)
 const cancellingEmailChange = ref(false)
 
 const profileForm = useForm({
+	_method: 'patch',
 	name: user.value?.name ?? '',
+	bio: user.value?.bio ?? '',
+	website: user.value?.website ?? '',
+	avatar: null,
 })
 
 const emailRequestForm = useForm({
@@ -43,7 +48,11 @@ const deleteForm = useForm({
 
 const updateProfile = () => {
 	profileForm.patch('/profile', {
+		forceFormData: true,
 		preserveScroll: true,
+		onSuccess: () => {
+			profileForm.avatar = null
+		},
 	})
 }
 
@@ -122,6 +131,12 @@ const cancelDeletion = () => {
 			</p>
 
 			<form @submit.prevent="updateProfile" class="mt-6 space-y-4">
+				<AvatarUpload
+					v-model="profileForm.avatar"
+					:current-url="user.avatar ? `/storage/${user.avatar}` : null"
+					:error="profileForm.errors.avatar"
+				/>
+
 				<div>
 					<label for="name" class="label">Name</label>
 					<input

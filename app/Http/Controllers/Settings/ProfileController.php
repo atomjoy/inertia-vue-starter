@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rules\File;
 use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -32,7 +34,29 @@ class ProfileController extends Controller
 			'name' => ['required', 'string', 'max:255'],
 			'bio' => ['nullable', 'string', 'max:255'],
 			'website' => ['nullable', 'string', 'max:255'],
+			'avatar' => [
+				'nullable',
+				File::image()->max(2 * 1024), // Maks. 2MB, tylko obrazy
+			],
 		]);
+
+		if ($request->hasFile('avatar')) {
+			$user = $request->user();
+
+			if ($user->avatar) {
+				Storage::disk('public')->delete($user->avatar);
+			}
+
+			// $validated['avatar'] = $request->file('avatar')->store('avatars', 'public');
+
+			$validated['avatar'] = $request->image('avatar')
+				->scale(width: 512)
+				->toWebp()
+				->quality(100)
+				->storePublicly('avatars', 'public'); // Change disk here
+		} else {
+			unset($validated['avatar']);
+		}
 
 		$request->user()->update($validated);
 
