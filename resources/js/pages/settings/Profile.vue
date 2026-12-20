@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { useForm, usePage, router } from '@inertiajs/vue3'
-import AvatarUpload from '@/components/ui/upload/AvatarUpload.vue'
+import AvatarUpload from '@/components/avatar/AvatarUpload.vue'
 import ThemeSwitcher from '@/components/ui/theme/ThemeSwitcher.vue'
 
 const props = defineProps({
