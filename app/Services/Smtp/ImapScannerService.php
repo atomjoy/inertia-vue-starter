@@ -81,13 +81,13 @@ class ImapScannerService
 				]
 			);
 
-			// Zapis załączników (można pominąć)
+			// Zapis załączników (opcjonalny)
 			if ($emailLog->wasRecentlyCreated && $message->hasAttachments()) {
 				foreach ($message->getAttachments() as $attachment) {
 					$filename = $attachment->getName();
-					$path = "attachments/{$emailLog->id}/{$filename}";
+					$path = "email/attachments/{$emailLog->id}/{$filename}";
 
-					Storage::disk('s3')->put($path, $attachment->getContent());
+					Storage::disk('local')->put($path, $attachment->getContent());
 
 					$emailLog->attachments()->create([
 						'filename' => $filename,

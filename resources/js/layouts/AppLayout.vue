@@ -1,21 +1,29 @@
 <script setup>
+import { computed } from 'vue'
+import { usePage } from '@inertiajs/vue3'
 import { Head } from '@inertiajs/vue3'
 import { useSidebar } from '@/composables/useSidebar'
 import AppSidebar from '@/layouts/admin/AppSidebar.vue'
 import AppHeader from '@/layouts/admin/AppHeader.vue'
 
-defineProps({
+const props = defineProps({
 	title: {
-		type: String,
-		default: 'Dashboard',
+		type: [String, null],
+		default: null,
 	},
+})
+
+const page = usePage()
+
+const pageTitle = computed(() => {
+	return props.title ?? page.props.seo?.title ?? 'Dashboard'
 })
 
 const { isDesktopOpen, isMobileOpen, toggleSidebar, closeMobileSidebar } = useSidebar()
 </script>
 
 <template>
-	<Head :title="title" />
+	<Head :title="pageTitle" />
 
 	<div class="min-h-screen flex">
 		<AppSidebar
@@ -25,10 +33,7 @@ const { isDesktopOpen, isMobileOpen, toggleSidebar, closeMobileSidebar } = useSi
 		/>
 
 		<div class="panel-content flex-1 flex flex-col min-w-0">
-			<AppHeader
-				:title="title ?? $page.props?.seo?.title ?? ''"
-				@toggle-sidebar="toggleSidebar"
-			>
+			<AppHeader :title="pageTitle" @toggle-sidebar="toggleSidebar">
 				<template v-if="$slots.breadcrumbs" #breadcrumbs>
 					<slot name="breadcrumbs" />
 				</template>

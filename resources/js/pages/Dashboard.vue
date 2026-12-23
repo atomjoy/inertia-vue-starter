@@ -18,7 +18,7 @@ const flashMessage = computed(() => page.props.flash.message)
 	</div>
 
 	<h2 class="text-lg font-semibold my-4">Inertia Props</h2>
-	<p>{{ $page.props }}</p>
+	<p>{{ $page.props ?? null }}</p>
 
 	<h2 class="text-lg font-semibold my-4">Card title</h2>
 	<p class="mt-2">Opis, który w trybie ciemnym zmienia odcień na jaśniejszy szary.</p>

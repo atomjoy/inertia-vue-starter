@@ -27,6 +27,6 @@ class EmailAttachment extends Model
 
 	public function getUrlAttribute(): string
 	{
-		return Storage::disk('s3')->url($this->path);
+		return Storage::disk('local')->url($this->path);
 	}
 }
