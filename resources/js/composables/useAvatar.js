@@ -1,4 +1,7 @@
-export function getAvatarUrl(user) {
+import { unref } from 'vue'
+
+export function getAvatarUrl(userOrRef) {
+	const user = unref(userOrRef)
 	const path = user?.avatar || user?.avatar_image
 	if (!path) return null
 
