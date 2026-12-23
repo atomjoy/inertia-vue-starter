@@ -18,9 +18,13 @@ php artisan migrate:fresh --seed
 ## Admin Panel
 
 <img src="screenshots/dark.png" width="100%">
+
 <img src="screenshots/light.png" width="100%">
+
 <img src="screenshots/register.png" width="100%">
+
 <img src="screenshots/register-dark.png" width="100%">
+
 <img src="screenshots/profile.png" width="100%">
 
 ---
